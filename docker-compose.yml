@@ -1,0 +1,13 @@
+
+services:
+  novacart:
+    build: .
+    container_name: novacart-store
+    ports:
+      - "8000:8000"
+    volumes:
+      - novacart_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  novacart_data:

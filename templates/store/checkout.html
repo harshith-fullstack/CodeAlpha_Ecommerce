@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Checkout — NOVA CART{% endblock %}
+{% block content %}
+<section class="page-shell"><div class="eyebrow">ALMOST YOURS</div><h1 class="page-title">The final <span class="lime">details.</span></h1>
+<div class="checkout-layout"><form method="post" class="form-card">{% csrf_token %}<h2>Delivery information</h2>{% for field in form %}<div class="field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.errors %}<small class="error">{{ field.errors|join:", " }}</small>{% endif %}</div>{% endfor %}<button class="button button-wide" type="submit">Place order · ₹{{ total }}</button><p class="secure-note">Demo checkout — no real payment is collected.</p></form>
+<aside class="summary-card"><div class="eyebrow">IN YOUR BAG</div>{% for item in items %}<div class="checkout-item"><span>{{ item.product.name }} × {{ item.quantity }}</span><strong>₹{{ item.line_total }}</strong></div>{% endfor %}<div class="summary-row total-row"><span>Total</span><strong>₹{{ total }}</strong></div></aside></div>
+</section>
+{% endblock %}

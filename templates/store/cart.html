@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Your bag — NOVA CART{% endblock %}
+{% block content %}
+<section class="page-shell"><div class="eyebrow">YOUR NOVA SELECTION</div><h1 class="page-title">Your <span class="lime">bag.</span></h1>
+{% if items %}
+<div class="cart-layout"><div class="cart-items">{% for item in items %}<article class="cart-item"><a class="cart-thumb" href="{% url 'product_detail' item.product.slug %}">{% if item.product.image_url %}<img src="{{ item.product.image_url }}" alt="{{ item.product.name }}">{% else %}<span>✳</span>{% endif %}</a><div class="cart-item-info"><a href="{% url 'product_detail' item.product.slug %}"><h3>{{ item.product.name }}</h3></a><span>{{ item.product.get_category_display }}</span><strong>₹{{ item.product.price }}</strong><form class="quantity-form" method="post" action="{% url 'update_cart' item.product.id %}">{% csrf_token %}<label>Qty <input type="number" name="quantity" min="0" max="{{ item.product.stock }}" value="{{ item.quantity }}"></label><button class="text-button">Update</button></form></div><div class="cart-line-total">₹{{ item.line_total }}<form method="post" action="{% url 'remove_from_cart' item.product.id %}">{% csrf_token %}<button class="remove-button">Remove ×</button></form></div></article>{% endfor %}</div>
+<aside class="summary-card"><div class="eyebrow">ORDER SUMMARY</div><div class="summary-row"><span>Subtotal</span><strong>₹{{ total }}</strong></div><div class="summary-row"><span>Shipping</span><strong class="lime">FREE</strong></div><div class="summary-row total-row"><span>Total</span><strong>₹{{ total }}</strong></div><a class="button button-wide" href="{% url 'checkout' %}">Continue to checkout ↗</a><p class="secure-note">✳ Secure order processing</p></aside></div>
+{% else %}<div class="empty-state"><div>＋</div><h2>Your bag is taking a breather.</h2><p>Go find something worth bringing home.</p><a class="button" href="{% url 'home' %}#shop">Explore products ↗</a></div>{% endif %}
+</section>
+{% endblock %}

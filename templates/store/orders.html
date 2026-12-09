@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}My orders — NOVA CART{% endblock %}
+{% block content %}
+<section class="page-shell"><div class="eyebrow">YOUR NOVA HISTORY</div><h1 class="page-title">Order <span class="lime">log.</span></h1>
+{% for order in orders %}<article class="order-card"><div class="order-top"><div><span class="eyebrow">ORDER NC-{{ order.id|stringformat:"05d" }}</span><h3>{{ order.created_at|date:"d M Y · h:i A" }}</h3></div><span class="status-pill">{{ order.get_status_display }}</span></div>{% for item in order.items.all %}<div class="order-line"><span>{{ item.product_name }} × {{ item.quantity }}</span><strong>₹{{ item.line_total }}</strong></div>{% endfor %}<div class="order-total"><span>Order total</span><strong>₹{{ order.total }}</strong></div><p class="order-address">{{ order.full_name }} · {{ order.city }} · {{ order.postal_code }}</p></article>{% empty %}<div class="empty-state"><div>↗</div><h2>No orders. Yet.</h2><p>Your next favourite find is waiting.</p><a class="button" href="{% url 'home' %}">Start exploring</a></div>{% endfor %}
+</section>
+{% endblock %}

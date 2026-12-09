@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10110f">
+  <title>{% block title %}NOVA CART — Curated for the curious{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="{% url 'home' %}"><span class="brand-mark">N</span><span>NOVA<span class="lime">CART</span></span></a>
+  <nav class="main-nav">
+    <a href="{% url 'home' %}#shop">Discover</a>
+    {% if user.is_authenticated %}<a href="{% url 'orders' %}">My orders</a>{% endif %}
+  </nav>
+  <div class="header-actions">
+    <a class="cart-link" href="{% url 'cart' %}">Bag <span class="cart-count">{{ cart_count|default:0 }}</span></a>
+    {% if user.is_authenticated %}
+      <span class="welcome">Hi, {{ user.first_name|default:user.username }}</span>
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="text-button">Logout</button></form>
+    {% else %}
+      <a class="login-link" href="{% url 'login' %}">Log in</a><a class="button button-small" href="{% url 'signup' %}">Join NOVA ↗</a>
+    {% endif %}
+  </div>
+</header>
+{% if messages %}<div class="messages">{% for message in messages %}<div class="message {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+<main>{% block content %}{% endblock %}</main>
+<footer class="footer"><div class="brand"><span class="brand-mark">N</span><span>NOVA<span class="lime">CART</span></span></div><p>Less noise. Better finds. Made for your everyday.</p><span>© {% now "Y" %} NOVA CART</span></footer>
+<script src="{% static 'js/main.js' %}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

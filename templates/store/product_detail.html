@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} — NOVA CART{% endblock %}
+{% block content %}
+<div class="breadcrumb"><a href="{% url 'home' %}">Home</a> / <a href="{% url 'home' %}#shop">Shop</a> / {{ product.name }}</div>
+<section class="detail-layout">
+  <div class="detail-image">{% if product.image_url %}<img src="{{ product.image_url }}" alt="{{ product.name }}">{% else %}<div class="image-placeholder placeholder-{{ product.category }}"><span>NOVA<br>OBJECT</span><b>✳</b></div>{% endif %}</div>
+  <div class="detail-info"><div class="eyebrow">{{ product.get_category_display|upper }} / NOVA EDIT</div><h1>{{ product.name }}</h1><div class="detail-price">₹{{ product.price }}</div><p>{{ product.description }}</p><div class="stock-line"><span class="pulse"></span>{% if product.stock %}{{ product.stock }} available — ready to ship{% else %}Currently out of stock{% endif %}</div>
+  <form method="post" action="{% url 'add_to_cart' product.id %}">{% csrf_token %}<input type="hidden" name="next" value="cart"><button class="button button-wide" {% if not product.stock %}disabled{% endif %}>Add to bag <span>＋</span></button></form>
+  <div class="detail-perks"><div>✳ <span>Carefully selected</span></div><div>↗ <span>Secure checkout</span></div><div>◷ <span>Order tracking</span></div></div></div>
+</section>
+{% if related %}<section class="section"><div class="section-heading"><div><div class="eyebrow">KEEP EXPLORING</div><h2>You may also <span class="lime">like.</span></h2></div></div><div class="product-grid">{% for item in related %}<article class="product-card"><a class="product-image" href="{% url 'product_detail' item.slug %}">{% if item.image_url %}<img src="{{ item.image_url }}" alt="{{ item.name }}">{% else %}<div class="image-placeholder placeholder-{{ item.category }}"><span>NOVA<br>OBJECT</span><b>✳</b></div>{% endif %}</a><div class="product-title-row"><a href="{% url 'product_detail' item.slug %}"><h3>{{ item.name }}</h3></a><strong>₹{{ item.price }}</strong></div></article>{% endfor %}</div></section>{% endif %}
+{% endblock %}
