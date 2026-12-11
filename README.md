@@ -40,6 +40,8 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 Open:
 - Store: http://127.0.0.1:8000/
 - Admin: http://127.0.0.1:8000/admin/
+- User id : harshith24
+- Password : Harshith@2456
 
 ## Run on macOS / Linux
 ```bash
